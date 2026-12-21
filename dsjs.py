@@ -41,7 +41,7 @@ def scan_page(url):
     try:
         content = _retrieve_content(url)
         sources = []
-        for match in re.finditer(r"<script[^>]+\bsrc\s*=\s*['\"]?([^'\"> ]+\.js\b[^'\"> ]*)", content, re.I):
+        for match in re.finditer(r"<script[^<>]+\bsrc\s*=\s*['\"]?([^'\"> ]+\.js\b[^'\"> ]*)", content, re.I):
             script = urllib.parse.urljoin(url, match.group(1))
             if script not in sources:
                 sources.append(script)
